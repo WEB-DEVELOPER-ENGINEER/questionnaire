@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SESSION_COOKIE_NAME, verifySessionToken } from './src/lib/auth';
+import { SESSION_COOKIE_NAME, verifySessionToken } from './lib/auth';
 
 const PROTECTED_PAGE_PREFIXES = ['/submissions'];
 const PROTECTED_API_PREFIXES = ['/api/submissions'];
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const isProtectedPage = PROTECTED_PAGE_PREFIXES.some(
@@ -19,7 +19,7 @@ export function middleware(request: NextRequest) {
   }
 
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
-  const isAuthenticated = verifySessionToken(token);
+  const isAuthenticated = await verifySessionToken(token);
 
   if (isAuthenticated) {
     return NextResponse.next();

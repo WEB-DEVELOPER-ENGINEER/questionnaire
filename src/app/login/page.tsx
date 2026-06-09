@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, FormEvent, Suspense } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 function LoginForm() {
@@ -159,9 +160,9 @@ export default function LoginPage() {
         </div>
 
         <p className="text-center text-xs text-gray-500 mt-6">
-          <a href="/" className="hover:text-gray-300 transition-colors">
+          <Link href="/" className="hover:text-gray-300 transition-colors">
             العودة للصفحة الرئيسية
-          </a>
+          </Link>
         </p>
       </div>
     </div>

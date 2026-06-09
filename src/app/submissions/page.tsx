@@ -3,13 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { questionnaireSteps } from '@/data/questions';
+import { FormData } from '@/types/questionnaire';
 import { format } from 'date-fns';
 import { ar } from 'date-fns/locale';
 
 interface Submission {
   id: string;
   submissionId: string;
-  formData: Record<string, any>;
+  formData: FormData;
   createdAt: string;
   updatedAt: string;
 }
