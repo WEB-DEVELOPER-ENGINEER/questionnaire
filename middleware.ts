@@ -13,8 +13,14 @@ export async function middleware(request: NextRequest) {
   const isProtectedApi = PROTECTED_API_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix)
   );
+  const isApiPost = isProtectedApi && request.method === 'POST';
 
   if (!isProtectedPage && !isProtectedApi) {
+    return NextResponse.next();
+  }
+
+  // Allow public submission of new questionnaires (POST /api/submissions).
+  if (isApiPost) {
     return NextResponse.next();
   }
 
