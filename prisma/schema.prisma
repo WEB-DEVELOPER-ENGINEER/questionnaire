@@ -1,0 +1,19 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Submission {
+  id           String   @id @default(cuid())
+  submissionId String   @unique
+  formData     String // JSON string of all form data
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

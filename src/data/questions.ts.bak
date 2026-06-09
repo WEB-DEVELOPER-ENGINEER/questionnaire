@@ -1,0 +1,826 @@
+import { Step } from '@/types/questionnaire';
+
+export const questionnaireSteps: Step[] = [
+  {
+    id: 1,
+    title: 'معلومات الشركة والهيكل الإداري - بيانات عامة',
+    description: 'نبدأ بجمع المعلومات الأساسية عن شركتكم',
+    questions: [
+      {
+        id: 'company_legal_name',
+        text: 'الاسم القانوني والتجاري للشركة',
+        type: 'text',
+        required: false,
+        placeholder: 'أدخل الاسم القانوني والتجاري',
+        validation: {
+          minLength: 2,
+          maxLength: 200,
+          message: 'يجب أن يكون الاسم بين 2 و 200 حرف',
+        },
+      },
+      {
+        id: 'total_employees',
+        text: 'عدد الموظفين الإجمالي',
+        type: 'number',
+        required: false,
+        validation: {
+          min: 1,
+          max: 100000,
+          message: 'يجب إدخال عدد صحيح',
+        },
+      },
+      {
+        id: 'sales_team_count',
+        text: 'عدد فريق المبيعات',
+        type: 'number',
+        required: false,
+        validation: {
+          min: 0,
+          max: 10000,
+        },
+      },
+      {
+        id: 'customer_service_count',
+        text: 'عدد فريق خدمة العملاء',
+        type: 'number',
+        required: false,
+        validation: {
+          min: 0,
+          max: 10000,
+        },
+      },
+      {
+        id: 'technicians_count',
+        text: 'عدد الفنيين / فرق التنفيذ',
+        type: 'number',
+        required: false,
+        validation: {
+          min: 0,
+          max: 10000,
+        },
+      },
+      {
+        id: 'branches_count',
+        text: 'عدد الفروع',
+        type: 'number',
+        required: false,
+        validation: {
+          min: 1,
+          max: 1000,
+        },
+      },
+      {
+        id: 'independent_branch_management',
+        text: 'هل لكل فرع إدارة مستقلة؟',
+        type: 'radio',
+        required: false,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: 'نموذج العمل',
+    description: 'نود معرفة طبيعة الخدمات التي تقدمونها',
+    questions: [
+      {
+        id: 'service_types',
+        text: 'هل تقدمون:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'on_demand', label: 'خدمات حسب الطلب' },
+          { value: 'monthly_contracts', label: 'عقود شهرية' },
+          { value: 'annual_contracts', label: 'عقود سنوية' },
+          { value: 'subscriptions', label: 'اشتراكات' },
+        ],
+      },
+      {
+        id: 'service_categories',
+        text: 'هل لديكم:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'emergency', label: 'خدمات طوارئ' },
+          { value: 'individuals', label: 'خدمات للأفراد' },
+          { value: 'companies', label: 'خدمات للشركات' },
+        ],
+      },
+      {
+        id: 'target_sectors',
+        text: 'ما القطاعات التي تستهدفونها؟',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'restaurants', label: 'مطاعم' },
+          { value: 'companies', label: 'شركات' },
+          { value: 'factories', label: 'مصانع' },
+          { value: 'individuals', label: 'أفراد' },
+          { value: 'malls', label: 'مولات' },
+          { value: 'other', label: 'أخرى' },
+        ],
+      },
+      {
+        id: 'target_sectors_other',
+        text: 'حدد القطاعات الأخرى',
+        type: 'textarea',
+        placeholder: 'اذكر القطاعات الأخرى التي تستهدفونها',
+        dependsOn: {
+          questionId: 'target_sectors',
+          value: ['other'],
+        },
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: 'قنوات وصول العملاء',
+    description: 'كيف يصل العملاء إليكم؟',
+    questions: [
+      {
+        id: 'customer_channels',
+        text: 'من أين يأتي أغلب العملاء؟',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'facebook_ads', label: 'إعلانات فيسبوك' },
+          { value: 'google_ads', label: 'إعلانات جوجل' },
+          { value: 'whatsapp', label: 'واتساب' },
+          { value: 'calls', label: 'مكالمات' },
+          { value: 'website', label: 'موقع إلكتروني' },
+          { value: 'direct_visits', label: 'زيارات مباشرة' },
+        ],
+      },
+      {
+        id: 'track_customer_source',
+        text: 'هل ترغبون في تتبع مصدر كل عميل تلقائيًا داخل النظام؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: 'إدارة العملاء - Leads والمبيعات',
+    description: 'نود فهم دورة المبيعات لديكم',
+    questions: [
+      {
+        id: 'need_sales_pipeline',
+        text: 'هل تحتاجون Pipeline لمراحل المبيعات؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'sales_stages',
+        text: 'ما المراحل المطلوبة؟',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'new_lead', label: 'Lead جديد' },
+          { value: 'contacted', label: 'تم التواصل' },
+          { value: 'pricing', label: 'تسعير' },
+          { value: 'follow_up', label: 'متابعة' },
+          { value: 'sold', label: 'تم البيع' },
+          { value: 'rejected', label: 'تم الرفض' },
+        ],
+        dependsOn: {
+          questionId: 'need_sales_pipeline',
+          value: 'yes',
+        },
+      },
+      {
+        id: 'track_lost_lead_reason',
+        text: 'هل تريدون تحديد سبب خسارة أي Lead؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'follow_up_alerts',
+        text: 'هل تريدون تنبيهات تلقائية عند تأخر المتابعة؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'lead_scoring',
+        text: 'هل تعتمدون على تقييم تلقائي للعملاء (Lead Scoring)؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 5,
+    title: 'بيانات العميل',
+    description: 'ما البيانات التي تحتاجونها لكل عميل؟',
+    questions: [
+      {
+        id: 'customer_data_fields',
+        text: 'ما البيانات المطلوبة لكل عميل؟',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'name', label: 'الاسم' },
+          { value: 'phone', label: 'الهاتف' },
+          { value: 'address', label: 'العنوان' },
+          { value: 'map_location', label: 'الموقع على الخريطة' },
+          { value: 'service_type', label: 'نوع الخدمة' },
+          { value: 'interaction_history', label: 'تاريخ التعامل' },
+        ],
+      },
+      {
+        id: 'multiple_customer_locations',
+        text: 'هل يمكن أن يكون للعميل أكثر من فرع أو موقع؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'digital_signature',
+        text: 'هل تحتاجون توقيع رقمي من العميل؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 6,
+    title: 'التكاملات والتقارير',
+    description: 'ما الأنظمة التي ترغبون بالتكامل معها؟',
+    questions: [
+      {
+        id: 'system_integrations',
+        text: 'ما الأنظمة المراد التكامل معها؟',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'erp', label: 'نظام ERP' },
+          { value: 'whatsapp', label: 'واتساب' },
+          { value: 'messenger', label: 'ماسنجر' },
+        ],
+      },
+      {
+        id: 'required_reports',
+        text: 'ما أنواع التقارير المطلوب استخراجها من النظام؟',
+        type: 'textarea',
+        required: true,
+        placeholder: 'اذكر التقارير المطلوبة (مثال: تقرير المبيعات الشهري، تقرير أداء الموظفين، إلخ)',
+        validation: {
+          minLength: 10,
+          maxLength: 1000,
+        },
+      },
+    ],
+  },
+  {
+    id: 7,
+    title: 'إدارة الطلبات والخدمات',
+    description: 'نود فهم طريقة إدارة الطلبات والخدمات',
+    questions: [
+      {
+        id: 'service_types_offered',
+        text: 'ما أنواع الخدمات التي تقدمونها حاليًا؟',
+        type: 'textarea',
+        required: true,
+        placeholder: 'اذكر أنواع الخدمات بالتفصيل',
+        validation: {
+          minLength: 10,
+          maxLength: 1000,
+        },
+      },
+      {
+        id: 'service_execution_steps',
+        text: 'ما الخطوات من لحظة استلام الطلب حتى تنفيذ الخدمة؟',
+        type: 'textarea',
+        required: true,
+        placeholder: 'صف الخطوات بالتفصيل',
+        validation: {
+          minLength: 10,
+          maxLength: 1000,
+        },
+      },
+      {
+        id: 'execution_varies_by_service',
+        text: 'هل تختلف طريقة التنفيذ حسب نوع الخدمة؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 8,
+    title: 'الجدولة والتوزيع',
+    description: 'كيف تتم جدولة المهام وتوزيعها؟',
+    questions: [
+      {
+        id: 'average_task_duration',
+        text: 'متوسط مدة المهمة؟',
+        type: 'text',
+        required: true,
+        placeholder: 'مثال: ساعتان، 3 ساعات، إلخ',
+      },
+      {
+        id: 'daily_tasks_per_employee',
+        text: 'كم مهمة ينفذها الموظف يوميًا؟',
+        type: 'number',
+        required: true,
+        validation: {
+          min: 1,
+          max: 100,
+        },
+      },
+      {
+        id: 'fixed_daily_tasks',
+        text: 'هل يوجد عدد محدد من المهام يجب أدائه يوميًا؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'task_distribution_criteria',
+        text: 'هل يتم توزيع المهام حسب:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'area', label: 'المنطقة' },
+          { value: 'specialization', label: 'التخصص' },
+          { value: 'availability', label: 'التوفر' },
+        ],
+      },
+      {
+        id: 'auto_task_distribution',
+        text: 'هل ترغبون في توزيع تلقائي للمهام؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'prevent_schedule_conflicts',
+        text: 'هل ترغبون في منع تضارب المواعيد؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'technician_on_way_message',
+        text: 'هل ترغبون في إرسال رسالة "الفني في الطريق" للعميل؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 9,
+    title: 'متطلبات الفني وإغلاق الطلب',
+    description: 'ما المعلومات المطلوبة من الفني؟',
+    questions: [
+      {
+        id: 'technician_requirements',
+        text: 'هل يحتاج الفني إلى:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'before_after_photos', label: 'رفع صور قبل وبعد' },
+          { value: 'report', label: 'كتابة تقرير' },
+          { value: 'customer_signature', label: 'توقيع العميل' },
+        ],
+      },
+      {
+        id: 'closing_requirements',
+        text: 'هل يُطلب من الفني إدخال:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'execution_duration', label: 'مدة التنفيذ' },
+          { value: 'materials_used', label: 'المواد المستخدمة' },
+          { value: 'future_recommendations', label: 'توصيات مستقبلية' },
+        ],
+      },
+      {
+        id: 'admin_approval_before_closing',
+        text: 'هل تحتاجون موافقة إدارية قبل إغلاق الطلب؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 10,
+    title: 'العقود والاشتراكات',
+    description: 'كيف تدير العقود والاشتراكات؟',
+    questions: [
+      {
+        id: 'contract_types',
+        text: 'هل تقدمون:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'monthly', label: 'عقود شهرية' },
+          { value: 'annual', label: 'عقود سنوية' },
+          { value: 'periodic_visits', label: 'زيارات دورية' },
+        ],
+      },
+      {
+        id: 'fixed_visits_per_contract',
+        text: 'هل عدد الزيارات في كل عقد ثابت؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'contract_features',
+        text: 'هل ترغبون في:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'electronic_signature', label: 'توقيع إلكتروني' },
+          { value: 'auto_add_visits', label: 'إضافة الزيارات تلقائيًا' },
+          { value: 'link_to_invoices', label: 'ربط العقود بالفواتير' },
+          { value: 'expiry_alerts', label: 'تنبيهات انتهاء وتجديد العقد' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 11,
+    title: 'الفواتير والمدفوعات',
+    description: 'كيف تدير الفواتير والمدفوعات؟',
+    questions: [
+      {
+        id: 'invoice_per_order',
+        text: 'هل تصدر فاتورة لكل طلب؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'pdf_invoice_copy',
+        text: 'هل يحتاج العميل نسخة PDF؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'payment_methods',
+        text: 'طرق الدفع:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'cash', label: 'كاش' },
+          { value: 'bank_transfer', label: 'تحويل بنكي' },
+          { value: 'pos', label: 'نقاط بيع' },
+          { value: 'online', label: 'دفع أونلاين' },
+        ],
+      },
+      {
+        id: 'whatsapp_payment_link',
+        text: 'هل ترغبون بإرسال رابط الدفع عبر WhatsApp؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'has_accounting_system',
+        text: 'هل لديكم نظام محاسبي حالي؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'integrate_accounting_with_crm',
+        text: 'هل ترغبون بربط النظام المحاسبي مع CRM؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+        dependsOn: {
+          questionId: 'has_accounting_system',
+          value: 'yes',
+        },
+      },
+    ],
+  },
+  {
+    id: 12,
+    title: 'المخزون',
+    description: 'إدارة المخزون والمواد (إن وجد)',
+    questions: [
+      {
+        id: 'warehouses_count',
+        text: 'عدد المخازن',
+        type: 'number',
+        required: true,
+        validation: {
+          min: 0,
+          max: 1000,
+        },
+      },
+      {
+        id: 'warehouse_per_branch',
+        text: 'هل لكل فرع مخزن؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'auto_deduct_materials',
+        text: 'هل يتم خصم المواد تلقائيًا عند تنفيذ الخدمة؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'inventory_features',
+        text: 'هل تحتاجون:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'expiry_tracking', label: 'تتبع الصلاحية' },
+          { value: 'restock_alerts', label: 'تنبيهات إعادة التخزين' },
+          { value: 'purchase_orders', label: 'أوامر شراء' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 13,
+    title: 'إدارة المركبات',
+    description: 'إدارة أسطول المركبات (إن وجد)',
+    questions: [
+      {
+        id: 'vehicles_count',
+        text: 'عدد المركبات',
+        type: 'number',
+        required: true,
+        validation: {
+          min: 0,
+          max: 10000,
+        },
+      },
+      {
+        id: 'vehicle_features',
+        text: 'هل تريدون:',
+        type: 'checkbox',
+        options: [
+          { value: 'maintenance_log', label: 'سجل صيانة' },
+          { value: 'breakdown_log', label: 'سجل أعطال' },
+          { value: 'link_performance', label: 'ربط أداء الفني بالسيارة' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 14,
+    title: 'الجودة وتقييم العملاء',
+    description: 'كيف تقيّم جودة الخدمات؟',
+    questions: [
+      {
+        id: 'auto_rating_after_service',
+        text: 'هل ترغبون بإرسال تقييم تلقائي بعد كل خدمة؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'link_employee_performance',
+        text: 'هل تريدون ربط أداء الموظف بالتقييم؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'complaints_system',
+        text: 'هل تحتاجون نظام شكاوى؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'free_visits_on_complaint',
+        text: 'هل تقدمون زيارات مجانية عند وجود شكوى؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 15,
+    title: 'الموارد البشرية',
+    description: 'ما المتطلبات المتعلقة بالموارد البشرية؟',
+    questions: [
+      {
+        id: 'hr_features',
+        text: 'هل ترغبون في:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'attendance', label: 'حضور وانصراف' },
+          { value: 'work_hours_tracking', label: 'تتبع ساعات العمل' },
+          { value: 'performance_based_salaries', label: 'رواتب مرتبطة بالأداء' },
+          { value: 'periodic_evaluation', label: 'تقييم دوري' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 16,
+    title: 'WhatsApp API - الرسائل التلقائية',
+    description: 'ما الرسائل التلقائية التي ترغبون بإرسالها؟',
+    questions: [
+      {
+        id: 'whatsapp_auto_messages',
+        text: 'هل تريدون:',
+        type: 'checkbox',
+        required: true,
+        options: [
+          { value: 'order_confirmation', label: 'رسالة تأكيد الطلب' },
+          { value: 'auto_invoice', label: 'إرسال الفاتورة تلقائيًا' },
+          { value: 'send_photos', label: 'إرسال الصور' },
+          { value: 'send_contract', label: 'إرسال العقد' },
+          { value: 'send_rating', label: 'إرسال التقييم' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 17,
+    title: 'WhatsApp API - Chatbot',
+    description: 'هل ترغبون في بوت للرد الآلي؟',
+    questions: [
+      {
+        id: 'chatbot_features',
+        text: 'هل ترغبون في بوت يرد على:',
+        type: 'checkbox',
+        options: [
+          { value: 'prices', label: 'الأسعار' },
+          { value: 'services', label: 'الخدمات' },
+          { value: 'working_hours', label: 'مواعيد العمل' },
+          { value: 'order_status', label: 'حالة الطلب' },
+        ],
+      },
+      {
+        id: 'auto_conversation_routing',
+        text: 'هل تريدون تحويل المحادثة تلقائيًا:',
+        type: 'checkbox',
+        options: [
+          { value: 'to_employee', label: 'لموظف' },
+          { value: 'to_technician', label: 'لفني' },
+          { value: 'to_sales', label: 'للمبيعات' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 18,
+    title: 'WhatsApp API - إدارة الفريق والربط مع CRM',
+    description: 'إدارة فريق واتساب والتكامل',
+    questions: [
+      {
+        id: 'whatsapp_users_count',
+        text: 'كم عدد المستخدمين؟',
+        type: 'number',
+        required: true,
+        validation: {
+          min: 1,
+          max: 10000,
+        },
+      },
+      {
+        id: 'divide_conversations_by_department',
+        text: 'هل تريدون تقسيم المحادثات حسب الأقسام؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'whatsapp_team_features',
+        text: 'هل تحتاجون:',
+        type: 'checkbox',
+        options: [
+          { value: 'quick_replies', label: 'ردود سريعة' },
+          { value: 'conversation_notes', label: 'ملاحظات داخل المحادثة' },
+          { value: 'customer_tags', label: 'Tags على العملاء' },
+        ],
+      },
+      {
+        id: 'auto_create_customer_profile',
+        text: 'هل يجب إنشاء ملف عميل تلقائيًا من أول رسالة؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'save_conversations_in_profile',
+        text: 'هل تريدون حفظ المحادثات داخل ملف العميل؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+      {
+        id: 'send_task_from_whatsapp',
+        text: 'هل يمكن إرسال مهمة للفني من داخل واتساب؟',
+        type: 'radio',
+        required: true,
+        options: [
+          { value: 'yes', label: 'نعم' },
+          { value: 'no', label: 'لا' },
+        ],
+      },
+    ],
+  },
+];
