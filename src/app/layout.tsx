@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'استبيان متطلبات نظام CRM',
-  description: 'استبيان متطلبات بناء نظام CRM متكامل مع WhatsApp API',
+  title: 'استبيان متطلبات موقع',
+  description: 'استبيان متطلبات بناء موقع',
 }
 
 export default function RootLayout({
